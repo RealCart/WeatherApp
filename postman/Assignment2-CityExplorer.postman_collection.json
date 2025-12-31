@@ -1,0 +1,225 @@
+{
+  "info": {
+    "name": "Assignment2 - City Explorer",
+    "_postman_id": "a3b3f915-7a1a-4b06-9f8d-000000000001",
+    "description": "Weather, News, Currency, Facts endpoints (localhost:3000).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Weather - 200",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/weather?city=Almaty",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "weather"
+          ],
+          "query": [
+            {
+              "key": "city",
+              "value": "Almaty"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Weather - 400 (missing params)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/weather",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "weather"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Weather - 404 (invalid city)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/weather?city=ThisCityDoesNotExist123",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "weather"
+          ],
+          "query": [
+            {
+              "key": "city",
+              "value": "ThisCityDoesNotExist123"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "News - 200",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/news?city=Almaty&country=KZ",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "news"
+          ],
+          "query": [
+            {
+              "key": "city",
+              "value": "Almaty"
+            },
+            {
+              "key": "country",
+              "value": "KZ"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "News - 400 (missing city)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/news",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "news"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Currency - 200 (auto base from country)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/currency?country=KZ&to=USD,EUR",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "currency"
+          ],
+          "query": [
+            {
+              "key": "country",
+              "value": "KZ"
+            },
+            {
+              "key": "to",
+              "value": "USD,EUR"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Currency - 400 (missing base/country)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/currency",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "currency"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Facts - 200",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/facts?country=KZ",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "facts"
+          ],
+          "query": [
+            {
+              "key": "country",
+              "value": "KZ"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Facts - 404 (invalid country)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/facts?country=ZZ",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "facts"
+          ],
+          "query": [
+            {
+              "key": "country",
+              "value": "ZZ"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
